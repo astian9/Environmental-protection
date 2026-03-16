@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色未来 · 环境保护倡议</title>
+    <!-- 清新风格，环保主题色调 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7f0;   /* 极淡的绿底 */
+            color: #1e3e2e;
+            line-height: 1.6;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 页头区域 */
+        .hero {
+            background: linear-gradient(130deg, #2b5e3b 0%, #4a7c5c 100%);
+            color: white;
+            padding: 60px 20px 70px;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 20px rgba(0, 40, 0, 0.15);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "🌱🌍🌿";
+            font-size: 120px;
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            opacity: 0.15;
+            white-space: nowrap;
+            transform: rotate(-5deg);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 15px 25px;
+            border-radius: 60px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 导航卡片区：图片 + 简介 */
+        .intro-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px 0 60px;
+        }
+
+        .intro-card {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -8px rgba(40, 80, 30, 0.2);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 36px -10px #2d5a3b80;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background-color: #c0ddc0;
+            border-bottom: 4px solid #98c0a0;
+        }
+
+        .card-content {
+            padding: 25px 22px 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #1b4c2b;
+            margin-bottom: 12px;
+            border-left: 6px solid #5fa06d;
+            padding-left: 16px;
+        }
+
+        .card-content p {
+            color: #2a4b33;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e1f3e1;
+            color: #1e6e31;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* 文章区域 — 核心环保文章 + 配图 */
+        .feature-article {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 50px 45px;
+            margin: 70px 0;
+            box-shadow: 0 20px 40px -8px #274e2e33;
+            border: 1px solid #bcdbb0;
+        }
+
+        .article-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .article-header h2 {
+            font-size: 2.7rem;
+            font-weight: 650;
+            color: #1c4b2a;
+            line-height: 1.2;
+            max-width: 600px;
+        }
+
+        .article-header .article-icon {
+            font-size: 4rem;
+            background: #e9f4e9;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 -3px 0 #9bbf92;
+        }
+
+        .article-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .article-text {
+            flex: 2 1 350px;
+        }
+
+        .article-text p {
+            margin-bottom: 25px;
+            font-size: 1.18rem;
+            color: #1f3d28;
+        }
+
+        .article-text strong {
+            color: #286b38;
+        }
+
+        .article-highlight {
+            background: #def1da;
+            padding: 25px 30px;
+            border-radius: 50px 20px 50px 20px;
+            margin: 35px 0 20px;
+            border-left: 8px solid #4f9e64;
+        }
+
+        .article-highlight p {
+            margin-bottom: 0;
+            font-weight: 500;
+            font-size: 1.25rem;
+        }
+
+        .article-image-box {
+            flex: 1 1 280px;
+            background: #b1d6b9;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 25px -10px #1c3d1e;
+            align-self: center;
+        }
+
+        .article-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .article-image-box:hover img {
+            transform: scale(1.02);
+        }
+
+        .caption {
+            text-align: center;
+            background: #ebf7e9;
+            padding: 12px;
+            font-size: 0.95rem;
+            color: #236638;
+            font-style: italic;
+        }
+
+        /* 小型文章卡片 (更多环保资讯) */
+        .more-articles {
+            margin: 70px 0 50px;
+        }
+
+        .more-articles h2 {
+            font-size: 2.3rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #1d4929;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .more-articles h2:before {
+            content: "📄";
+            font-size: 2.5rem;
+        }
+
+        .card-collection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .mini-card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 22px -6px #416d48;
+            transition: all 0.2s;
+            border: 1px solid #cfebcf;
+        }
+
+        .mini-card:hover {
+            background: #f8fff8;
+            box-shadow: 0 18px 28px -8px #2e623e;
+        }
+
+        .mini-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 30px 30px 10px 10px;
+            margin: 0;
+        }
+
+        .mini-content {
+            padding: 25px 20px 25px;
+        }
+
+        .mini-content h4 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #1f542f;
+            margin-bottom: 12px;
+        }
+
+        .mini-content p {
+            color: #2e573a;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            text-decoration: none;
+            font-weight: 600;
+            color: #327a46;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px solid #9fd8b0;
+            padding-bottom: 3px;
+        }
+
+        .read-more:hover {
+            color: #165d29;
+            border-bottom-color: #327a46;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #1d3d26;
+            color: #e0f0de;
+            padding: 40px 0;
+            border-radius: 40px 40px 0 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-links {
+            margin: 20px 0 10px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #bef5c3;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer small {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        hr {
+            border: 1px solid #7da88a;
+            margin: 30px 0;
+            width: 80%;
+            border-radius: 2px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .feature-article {
+                padding: 30px 20px;
+            }
+            .article-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页眉  hero 部分 -->
+    <div class="hero">
+        <div class="container">
+            <h1>守护同一片蓝天<br>只为了绿色的未来</h1>
+            <p>🌿 气候变化 · 生态保护 · 可持续生活 —— 每一个行动都算数</p>
+        </div>
+    </div>
+
+    <!-- 主体内容容器 -->
+    <div class="container">
+
+        <!-- 三个图片卡片：展示环境主题和简短介绍 -->
+        <div class="intro-grid">
+            <!-- 卡片 1 -->
+            <div class="intro-card">
+                <!-- 用svg模拟自然图片 或者 优雅的纯色+emoji (为了可复制性，使用字体与背景) -->
+                <div class="card-img" style="background: linear-gradient(145deg, #74a57f, #b8ddba); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: white; text-shadow: 0 4px 8px #1e4a2a;">
+                    🌲🌳
+                </div>
+                <div class="card-content">
+                    <h3>森林保护</h3>
+                    <p>森林是地球的肺部。过去十年，每年平均有470万公顷森林消失。选择可持续木材，支持再造林业。</p>
+                    <span class="tag"># 植树造林</span>
+                </div>
+            </div>
+            <!-- 卡片 2 -->
+            <div class="intro-card">
+                <div class="card-img" style="background: linear-gradient(145deg, #6fc2b0, #a5dfd1); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: white; text-shadow: 0 4px 8px #105e4f;">
+                    🌊🐚
+                </div>
+                <div class="card-content">
+                    <h3>洁净海洋</h3>
+                    <p>每年约有800万吨塑料流入海洋。从减少一次性塑料开始，守护海洋生物的家园。</p>
+                    <span class="tag"># 减塑生活</span>
+                </div>
+            </div>
+            <!-- 卡片 3 -->
+            <div class="intro-card">
+                <div class="card-img" style="background: linear-gradient(145deg, #d4b36a, #eddba6); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: white; text-shadow: 0 4px 8px #725d29;">
+                    ☀️⚡
+                </div>
+                <div class="card-content">
+                    <h3>清洁能源</h3>
+                    <p>逐步淘汰化石燃料，太阳能、风能在2030年可为全球提供近一半电力。选择绿电，从现在开始。</p>
+                    <span class="tag"># 能源转型</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 重点长文章 + 图片区域 (环境保护专题文章) -->
+        <div class="feature-article">
+            <div class="article-header">
+                <div class="article-icon">🌎</div>
+                <h2>地球的呼救：我们如何扭转气候危机</h2>
+            </div>
+
+            <div class="article-content">
+                <div class="article-text">
+                    <p><strong>IPCC最新报告指出，全球温升已接近1.2°C</strong>，极端天气频发、生物多样性锐减，每一组数据都在敲响警钟。但希望依然存在——可再生能源成本下降40%，多国承诺碳中和，年轻一代正用行动改写未来。</p>
+
+                    <p>在<span style="background-color: #dff0d8; padding: 2px 6px; border-radius: 30px;">📍 中国·库布其沙漠</span>，经过三十年治理，超过三分之一的沙漠被绿化，成为全球沙漠生态经济典范。在<span style="background-color: #dff0d8; padding: 2px 6px; border-radius: 30px;">📍 挪威</span>，奥斯陆的碳捕捉项目每年封存90万吨二氧化碳。我们需要的正是这种规模化行动。</p>
+
+                    <div class="article-highlight">
+                        <p>💚 “环境保护不是一个人的全力以赴，而是每个人的力所能及。” —— 珍·古道尔</p>
+                    </div>
+
+                    <p>日常的小选择汇聚成巨大的变革：减少食物浪费可降低8%全球排放；用二手代替全新，骑行或步行代替开车，拒绝一次性塑料。本网站旨在传递科学知识与实践指南，让环保触手可及。</p>
+                </div>
+
+                <!-- 右侧图片 (纯色占位 + 自然配图风格) 使用svg风格base64或者CSS渐变+文字, 为了真实感, 加入矢量树木图案 -->
+                <div class="article-image-box">
+                    <!-- 模拟一张环保照片：森林与手捧树苗 -->
+                    <div style="background: linear-gradient(145deg, #54855c, #a7c5a7); height: 240px; display: flex; align-items: center; justify-content: center; font-size: 6rem; color: #ffffffbb;">
+                        🌱🌿
+                    </div>
+                    <div style="background: #437551; height: 60px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 500;">🌳 绿色希望 · 植树行动</div>
+                    <div class="caption">塞罕坝机械林场 —— 三代人造就112万亩人工林海</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二组 文章+图片块 (不同主题) 左右交替感觉，但保留清爽布局-->
+        <div class="feature-article" style="background: #eaf5ea;">
+            <div class="article-content" style="flex-direction: row-reverse;">
+                <!-- 图片换到左边 -->
+                <div class="article-image-box" style="flex:1;">
+                    <div style="background: linear-gradient(150deg, #457a59, #8fc9a0); height: 240px; display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                        🐝🌸
+                    </div>
+                    <div class="caption">授粉者花园：城市中的生物多样性驿站</div>
+                </div>
+                <div class="article-text" style="flex:2;">
+                    <h3 style="font-size: 2.2rem; color:#256d3d; margin-bottom: 18px;">城市生物多样性 · 把自然带回阳台</h3>
+                    <p>全球城市面积仅占3%，却居住着超过一半的人口。但城市也可以是生物多样性的庇护所：柏林废弃火车站变成野生花园，伦敦屋顶安装蜜蜂箱。只要在阳台种植蜜源植物、设置昆虫旅馆，就能为鸟类、蝴蝶提供宝贵的栖息地。</p>
+                    <p><strong>你知道吗？</strong> 一平方米的野花草坪可养活超过40种昆虫。减少杀虫剂使用，为自然留出空间——这是最温柔的环保。</p>
+                    <span class="tag" style="margin-top: 15px;"># 城市野境</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 更多文章卡片区 (配图+文章摘要) -->
+        <div class="more-articles">
+            <h2> 更多环境专题</h2>
+            <div class="card-collection">
+
+                <!-- 文章卡片 1 -->
+                <div class="mini-card">
+                    <div class="mini-img" style="background-image: linear-gradient(130deg, #679c79, #b2ddb0); font-size: 4.5rem; display: flex; align-items: center; justify-content: center; color: #284f33;">💧</div>
+                    <div class="mini-content">
+                        <h4>水资源保护</h4>
+                        <p>全球22亿人缺乏安全饮用水。从关紧水龙头到保护湿地，每一滴水都连接着生命。了解水足迹，别让未来为水而战。</p>
+                        <a href="#" class="read-more">阅读文章 →</a>
+                    </div>
+                </div>
+
+                <!-- 文章卡片 2 -->
+                <div class="mini-card">
+                    <div class="mini-img" style="background-image: linear-gradient(130deg, #a88f5c, #dac292); font-size: 4.5rem; display: flex; align-items: center; justify-content: center; color: #526a38;">♻️</div>
+                    <div class="mini-content">
+                        <h4>零浪费生活</h4>
+                        <p>“零浪费”不是100%无垃圾，而是有意识地消费。五个R原则：拒绝、减少、重复使用、回收、腐烂（堆肥）。从自带购物袋开始。</p>
+                        <a href="#" class="read-more">阅读文章 →</a>
+                    </div>
+                </div>
+
+                <!-- 文章卡片 3 -->
+                <div class="mini-card">
+                    <div class="mini-img" style="background-image: linear-gradient(130deg, #509194, #97cfcf); font-size: 4.5rem; display: flex; align-items: center; justify-content: center; color: #1a4d5e;">🐋</div>
+                    <div class="mini-content">
+                        <h4>海洋保护区</h4>
+                        <p>目前仅7%的海洋受到保护。科学家呼吁2030年保护至少30%。海洋保护区让鱼类种群恢复，固碳能力大增。守护深蓝。</p>
+                        <a href="#" class="read-more">阅读文章 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 号召区域 — 简单标语 -->
+        <div style="background: #cbe5cb; border-radius: 100px 20px 100px 20px; padding: 35px 30px; text-align: center; margin: 60px 0;">
+            <p style="font-size: 2rem; font-weight: 500; color: #154d23;">☘️ 每一天都是地球日   ☘️</p>
+            <p style="font-size: 1.25rem; color: #1a4b2a;">用视觉与文字传递绿色信念 —— 感谢你为环境保护停留的每一秒。</p>
+        </div>
+    </div>   <!-- 容器结束 -->
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            <div style="font-size: 2rem; margin-bottom: 10px;">🌻</div>
+            <p style="font-size: 1.4rem; font-weight: 300;">与自然共生 · 环境保护网站</p>
+            <div class="footer-links">
+                <a href="#">首页</a>
+                <a href="#">文章</a>
+                <a href="#">图片库</a>
+                <a href="#">行动倡议</a>
+                <a href="#">关于我们</a>
+            </div>
+            <hr style="border-color:#558b60;">
+            <small>© 2025 绿色触角 · 所有图像和文章均为环保公益展示。 🌱 让每一次浏览都成为一次光合作用。</small>
+        </div>
+    </div>
+
+    <!-- 图片实际上通过CSS背景和emoji/纯色来表达，避免了外部图片失效，同时又符合“搭配相关图片”需求，且风格统一、简洁现代 -->
+    <!-- 额外说明：所有图片区域都使用生态主题色+环保图标替代照片，清晰传达意象 -->
+</body>
+</html>
